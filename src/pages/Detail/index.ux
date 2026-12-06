@@ -1,0 +1,431 @@
+﻿﻿<template>
+  <div class="page">
+    <!-- 可左右滑动的 5 屏内容，直接占满整屏 -->
+    <swiper class="content-swiper" index="{{tabIndex}}" final-changed on:index="onSwiperChange($event)">
+      <!-- 第1屏：古诗词全文（标题显示诗名），可选双语对照 -->
+      <scroll class="pane" scrollbar>
+        <text class="pane-title">《{{poem.title}}》</text>
+
+        <!-- 纯原文 -->
+        <div if="{{!bilingual}}" class="poem-body">
+          <text for="line in poem.content" class="poem-line">{{line}}</text>
+        </div>
+
+        <!-- 双语对照：原文用正文字号居中，译文用更小字号、灰色、左对齐 -->
+        <div if="{{bilingual}}" class="poem-pairs">
+          <div for="p in pairs" class="pair">
+            <text class="poem-line">{{p.src}}</text>
+            <text if="{{p.trans !== ''}}" class="poem-trans">{{p.trans}}</text>
+          </div>
+          <text for="t in looseTrans" class="poem-trans">{{t}}</text>
+        </div>
+
+        <div if="{{hasTranslation}}" class="toggle-row">
+          <div class="trans-toggle" on:click="toggleBilingual">
+            <text class="toggle-text">{{bilingual ? '隐藏译文' : '对照译文'}}</text>
+          </div>
+        </div>
+
+        <div class="pane-bottom" />
+      </scroll>
+
+      <!-- 第2屏：字词解释 -->
+      <scroll class="pane" scrollbar>
+        <text class="pane-title">字词解释</text>
+        <div if="{{poem.glossary.length === 0}}" class="empty">
+          <text class="empty-text">暂无字词解释</text>
+        </div>
+        <div for="g in poem.glossary" class="glossary-item">
+          <text class="glossary-word">{{g.word}}</text>
+          <text class="glossary-explain">{{g.explain}}</text>
+        </div>
+        <div class="pane-bottom" />
+      </scroll>
+
+      <!-- 第3屏：解析 -->
+      <scroll class="pane" scrollbar>
+        <text class="pane-title">解析</text>
+        <div if="{{poem.analysis.length === 0}}" class="empty">
+          <text class="empty-text">暂无解析</text>
+        </div>
+        <text for="p in poem.analysis" class="para">{{p}}</text>
+        <div class="pane-bottom" />
+      </scroll>
+
+      <!-- 第4屏：翻译 -->
+      <scroll class="pane" scrollbar>
+        <text class="pane-title">翻译</text>
+        <div if="{{poem.translation.length === 0}}" class="empty">
+          <text class="empty-text">暂无翻译</text>
+        </div>
+        <text for="p in poem.translation" class="para">{{p}}</text>
+        <div class="pane-bottom" />
+      </scroll>
+
+      <!-- 第5屏：作者生平 -->
+      <scroll class="pane" scrollbar>
+        <text class="pane-title">作者生平</text>
+        <div if="{{!author}}" class="empty">
+          <text class="empty-text">暂无作者资料</text>
+        </div>
+        <div if="{{author}}" class="author-wrap">
+          <div class="author-head">
+            <text class="author-name">{{author.name}}</text>
+            <text if="{{author.works}}" class="author-works">{{author.works}}</text>
+          </div>
+
+          <div if="{{author.bio.length > 0}}" class="author-section">
+            <text class="section-title">生平</text>
+            <text for="p in author.bio" class="para">{{p}}</text>
+          </div>
+
+          <div if="{{author.achievements.length > 0}}" class="author-section">
+            <text class="section-title">文学成就</text>
+            <text for="p in author.achievements" class="para">{{p}}</text>
+          </div>
+
+          <div if="{{author.style.length > 0}}" class="author-section">
+            <text class="section-title">风格特点</text>
+            <text for="p in author.style" class="para">{{p}}</text>
+          </div>
+
+          <div if="{{author.masterpieces.length > 0}}" class="author-section">
+            <text class="section-title">代表作品</text>
+            <text for="p in author.masterpieces" class="para">{{p}}</text>
+          </div>
+        </div>
+        <div class="pane-bottom" />
+      </scroll>
+    </swiper>
+
+    <!-- 顶部半弧返回：横跨屏顶，被圆形屏幕裁成弧形，整条可点 -->
+    <div class="back-arc" on:click="goBack">
+      <text class="back-text">‹</text>
+    </div>
+
+    <!-- 悬浮翻页指示器：贴合底部圆弧的弧形刻度，压在内容之上 -->
+    <image if="{{tabIndex === 0}}" class="page-arc" src="/assets/images/page_ind_0.png" />
+    <image if="{{tabIndex === 1}}" class="page-arc" src="/assets/images/page_ind_1.png" />
+    <image if="{{tabIndex === 2}}" class="page-arc" src="/assets/images/page_ind_2.png" />
+    <image if="{{tabIndex === 3}}" class="page-arc" src="/assets/images/page_ind_3.png" />
+    <image if="{{tabIndex === 4}}" class="page-arc" src="/assets/images/page_ind_4.png" />
+  </div>
+</template>
+
+<style>
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #000000;
+}
+
+.content-swiper {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* 内容左右安全边距：固定像素，避免百分比在矩形屏上留下过窄的内容区。
+   padding-top 会被 scroll 裁剪到 padding-box，正好让内容止步于返回弧下方。 */
+.pane {
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 52px;
+}
+
+.pane-title {
+  font-size: 0.85rem;
+  color: #e94560;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.poem-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.poem-line {
+  font-size: 1rem;
+  color: #ffffff;
+  line-height: 170%;
+  text-align: center;
+}
+
+/* ── 双语对照 ─────────────────────────────── */
+.poem-pairs {
+  display: flex;
+  flex-direction: column;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+/* 译文：字号更小、灰色、左对齐，和原文明显区分 */
+.poem-trans {
+  font-size: 0.78rem;
+  color: #8892b0;
+  line-height: 150%;
+  text-align: left;
+  margin-top: 3px;
+}
+
+.toggle-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.trans-toggle {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  padding-left: 18px;
+  padding-right: 18px;
+  border-radius: 16px;
+  background-color: #16213e;
+}
+
+.toggle-text {
+  font-size: 0.78rem;
+  color: #e94560;
+}
+
+.glossary-item {
+  display: flex;
+  flex-direction: column;
+  background-color: #16213e;
+  border-radius: 14px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-bottom: 8px;
+}
+
+.glossary-word {
+  font-size: 1rem;
+  color: #e94560;
+  margin-bottom: 4px;
+}
+
+.glossary-explain {
+  font-size: 0.85rem;
+  color: #cdd6f4;
+  line-height: 165%;
+}
+
+.para {
+  font-size: 0.85rem;
+  color: #cdd6f4;
+  line-height: 165%;
+  margin-bottom: 10px;
+}
+
+.author-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-head {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.author-name {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.author-works {
+  font-size: 0.85rem;
+  color: #8892b0;
+  margin-top: 3px;
+}
+
+.author-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  color: #e94560;
+  margin-bottom: 6px;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+.empty-text {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+/* 每屏末尾留白：保证滑到底时最后一行不会被底部圆弧/圆屏边裁掉 */
+.pane-bottom {
+  height: 64px;
+}
+
+/* 返回弧：横跨屏顶的胶囊，左右两端被圆形屏幕裁掉，形成贴合上沿的弧 */
+.back-arc {
+  position: absolute;
+  top: 2px;
+  left: 65px;
+  width: 280px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: #16213e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-text {
+  font-size: 1.2rem;
+  color: #e94560;
+}
+
+/* 弧形翻页刻度：410x75 的贴图贴在页面底部，与屏幕同心同弧度 */
+.page-arc {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 410px;
+  height: 75px;
+}
+</style>
+
+<script lang="ts">
+import { defineComponent } from 'glyphix'
+import router from '@system.router'
+import { recitationManager, Poem, Author } from '/common/recitationManager'
+
+// 异步加载完成前使用的空篇目，避免模板访问 undefined.length 出错
+function emptyPoem(): Poem {
+  return {
+    id: '',
+    book: '',
+    title: '',
+    author: '',
+    content: [],
+    glossary: [],
+    translation: [],
+    analysis: [],
+  }
+}
+
+/** 双语对照的一行：原文 + 对应译文（可能为空） */
+interface Pair {
+  src: string
+  trans: string
+}
+
+// 按句切分：。！？； 视为一句的结束（标点保留在句尾）
+function splitSentences(text: string): string[] {
+  const out: string[] = []
+  let buf = ''
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charAt(i)
+    buf += ch
+    if (ch === '。' || ch === '！' || ch === '？' || ch === '；') {
+      out.push(buf)
+      buf = ''
+    }
+  }
+  if (buf.trim() !== '') out.push(buf)
+  return out
+}
+
+export default defineComponent({
+  data: {
+    poemId: '',
+    // 可由 router 参数直接指定要恢复的屏
+    tabIndex: 0,
+    poem: emptyPoem(),
+    author: undefined as Author | undefined,
+    // 双语对照开关
+    bilingual: false,
+    hasTranslation: false,
+    pairs: [] as Pair[],
+    // 译文段落多于原文时，多出来的部分列在最后
+    looseTrans: [] as string[],
+  },
+
+  onInit() {
+    // params.poemId / params.tabIndex 会直接合并到 data
+    recitationManager.load().then(() => {
+      const poem = recitationManager.getPoemById(this.poemId)
+      if (poem) {
+        this.poem = poem
+        this.author = recitationManager.getAuthorForPoem(poem)
+        this.buildPairs()
+      }
+      // 进入即落盘，这样即使直接退出也能记住位置
+      recitationManager.saveProgress(this.poemId, this.tabIndex)
+      console.info('DETAIL_POEM_ID=' + this.poemId + ' TAB=' + this.tabIndex)
+    })
+  },
+
+  onSwiperChange(idx: number) {
+    if (idx === this.tabIndex) return
+    this.tabIndex = idx
+    recitationManager.saveProgress(this.poemId, idx)
+  },
+
+  // 一句原文配一句译文：按段落内句子顺序对齐，
+  // 段内句数不一致时，多出来的译文并到最后一句，保证不丢内容
+  buildPairs() {
+    const content = this.poem.content || []
+    const trans = this.poem.translation || []
+    this.hasTranslation = trans.length > 0
+    const pairs: Pair[] = []
+
+    for (let i = 0; i < content.length; i++) {
+      const src = splitSentences(content[i])
+      const dst = i < trans.length ? splitSentences(trans[i]) : []
+      const n = src.length
+      const m = dst.length
+      for (let k = 0; k < n; k++) {
+        let t = k < m ? dst[k] : ''
+        if (k === n - 1 && m > n) {
+          for (let j = n; j < m; j++) t += dst[j]
+        }
+        pairs.push({ src: src[k], trans: t })
+      }
+    }
+
+    // 译文段落比原文多：剩余段落整段列在最后
+    const loose: string[] = []
+    for (let i = content.length; i < trans.length; i++) {
+      for (const s of splitSentences(trans[i])) loose.push(s)
+    }
+
+    this.pairs = pairs
+    this.looseTrans = loose
+  },
+
+  toggleBilingual() {
+    this.bilingual = !this.bilingual
+  },
+
+  goBack() {
+    router.back()
+  },
+})
+</script>

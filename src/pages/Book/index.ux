@@ -1,0 +1,173 @@
+﻿﻿<template>
+  <div class="page">
+    <scroll class="poem-list" scrollbar>
+      <div
+        for="poem in poems"
+        class="poem-item"
+        on:click="openPoem(poem)"
+      >
+        <div class="poem-index">
+          <text class="index-text">{{$idx + 1}}</text>
+        </div>
+        <div class="poem-info">
+          <text class="poem-title">{{poem.title}}</text>
+          <text class="poem-author">{{poem.author}}</text>
+        </div>
+        <div class="poem-arrow">
+          <text class="arrow-text">›</text>
+        </div>
+      </div>
+    </scroll>
+
+    <!-- 顶部半弧返回：横跨屏顶，被圆形屏幕裁成弧形，整条可点 -->
+    <div class="back-arc" on:click="goBack">
+      <text class="back-text">‹</text>
+      <text class="arc-title">{{bookName}}</text>
+    </div>
+  </div>
+</template>
+
+<style>
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #000000;
+}
+
+/* 中心聚焦（鱼眼）列表：scroll 的 padding 会被 overflow: clip 裁剪，
+   不能用来做上下留白，只留左右安全边距；顶部 padding 用来让开返回弧。 */
+.poem-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-left: 14px;
+  padding-right: 14px;
+  padding-top: 52px;
+}
+
+.poem-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #16213e;
+  border-radius: 22px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-bottom: 8px;
+}
+
+.poem-index {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  background-color: #0f3460;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.index-text {
+  font-size: 0.72rem;
+  color: #e94560;
+}
+
+.poem-info {
+  flex: 1;
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.poem-title {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.poem-author {
+  font-size: 0.85rem;
+  color: #8892b0;
+}
+
+.poem-arrow {
+  width: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arrow-text {
+  font-size: 1rem;
+  color: #e94560;
+}
+
+/* 返回弧：横跨屏顶的胶囊，左右两端被圆形屏幕裁掉，形成贴合上沿的弧 */
+.back-arc {
+  position: absolute;
+  top: 2px;
+  left: 65px;
+  width: 280px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: #16213e;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-text {
+  font-size: 1.2rem;
+  color: #e94560;
+}
+
+.arc-title {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-left: 6px;
+}
+</style>
+
+<script lang="ts">
+import { defineComponent } from 'glyphix'
+import router from '@system.router'
+import { recitationManager, Poem } from '/common/recitationManager'
+
+export default defineComponent({
+  data: {
+    // 由 router.push 的 params 填充
+    book: '' as string,
+    bookName: '',
+    poems: [] as Poem[],
+  },
+
+  onInit() {
+    // params.book 会直接合并到 data.book
+    this.bookName = this.book || ''
+    recitationManager.load().then(() => {
+      this.poems = recitationManager.getPoemsByBook(this.bookName)
+      console.info('BOOK_NAME=' + this.bookName + ' COUNT=' + this.poems.length)
+    })
+  },
+
+  openPoem(poem: Poem) {
+    router.push({
+      uri: 'pages/Detail',
+      params: {
+        poemId: poem.id,
+      },
+    })
+  },
+
+  goBack() {
+    router.back()
+  },
+})
+</script>

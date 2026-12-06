@@ -1,0 +1,268 @@
+﻿﻿<template>
+  <div class="page">
+    <div class="header">
+      <div class="title-row" on:click="openStage">
+        <text class="main-title">{{stageName}}古诗文</text>
+        <text class="switch-hint">›</text>
+      </div>
+    </div>
+
+    <scroll class="book-list" scrollbar>
+      <div
+        for="item in books"
+        class="book-item"
+        style="background-color: {{item.bg}}"
+        on:click="openBook(item)"
+      >
+        <div class="book-badge" style="background-color: {{item.badgeBg}}">
+          <text class="badge-text">{{item.short}}</text>
+        </div>
+        <div class="book-info">
+          <text class="book-name" style="font-size: {{item.nameSize}}">{{item.name}}</text>
+          <text class="book-count">{{item.countText}}</text>
+        </div>
+        <div class="book-arrow">
+          <text class="arrow-text">›</text>
+        </div>
+      </div>
+    </scroll>
+  </div>
+</template>
+
+<style>
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #000000;
+  align-items: center;
+}
+
+/* 顶部标题：用固定像素内边距，避免百分比 padding 按宽度换算后产生大块空白 */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* 标题可点击，点击后进入学龄段切换页 */
+.title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.main-title {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.switch-hint {
+  font-size: 0.95rem;
+  color: #8892b0;
+  margin-left: 5px;
+}
+
+/* 列表：scroll 的 padding 会被 overflow: clip 裁剪，
+   不能用来做上下留白，只留左右安全边距。 */
+.book-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.book-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #16213e;
+  border-radius: 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 14px;
+  padding-right: 14px;
+  margin-bottom: 10px;
+}
+
+/* 圆形徽标：短标签「必1 / 选2」单行横排 */
+.book-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #e94560;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-text {
+  font-size: 0.7rem;
+  color: #ffffff;
+}
+
+.book-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.book-name {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.book-count {
+  font-size: 0.85rem;
+  color: #8892b0;
+}
+
+.book-arrow {
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arrow-text {
+  font-size: 1rem;
+  color: #e94560;
+}
+</style>
+
+<script lang="ts">
+import { defineComponent } from 'glyphix'
+import router from '@system.router'
+import { recitationManager } from '/common/recitationManager'
+
+interface BookEntry {
+  name: string
+  short: string
+  countText: string
+  bg: string
+  badgeBg: string
+  nameSize: string
+  resume: boolean
+  // resume 项直接跳详情用
+  poemId: string
+  // 普通项跳篇目列表用
+  book: string
+}
+
+export default defineComponent({
+  data: {
+    // 当前学龄段名称：高中 / 初中
+    stageName: '高中',
+    books: [] as BookEntry[],
+    // resume 项要恢复到的屏索引
+    resumeTab: 0,
+  },
+
+  onInit() {
+    this.loadBooks()
+  },
+
+  onShow() {
+    this.loadBooks()
+  },
+
+  loadBooks() {
+    // 数据改为异步加载，加载完成后（或已加载时）再填充列表
+    recitationManager.load().then(() => {
+      this.stageName = recitationManager.getStageName()
+      // 徽标用「必1 / 选2」「七上 / 九下」这种紧凑标签，避免长文字被折成两行
+      const seniorShorts: Record<string, string> = {
+        '必修上册': '必1',
+        '必修下册': '必2',
+        '选择性必修上册': '选1',
+        '选择性必修中册': '选2',
+        '选择性必修下册': '选3',
+      }
+      const juniorShorts: Record<string, string> = {
+        '七年级上册': '七上',
+        '七年级下册': '七下',
+        '八年级上册': '八上',
+        '八年级下册': '八下',
+        '九年级上册': '九上',
+        '九年级下册': '九下',
+      }
+      const shorts =
+        recitationManager.getStage() === 'junior' ? juniorShorts : seniorShorts
+      const books = recitationManager.getBooks()
+      const entries: BookEntry[] = []
+
+      // 有阅读记录时，把「继续阅读」放到列表最前面
+      const progress = recitationManager.getProgress()
+      if (progress) {
+        const poem = recitationManager.getPoemById(progress.poemId)
+        if (poem) {
+          entries.push({
+            name: '返回到上次阅读进度',
+            short: '续',
+            countText: poem.title,
+            bg: '#1f4068',
+            badgeBg: '#e94560',
+            nameSize: '0.85rem',
+            resume: true,
+            poemId: poem.id,
+            book: poem.book,
+          })
+          this.resumeTab = progress.tabIndex || 0
+        }
+      }
+
+      for (const name of books) {
+        entries.push({
+          name: name,
+          short: shorts[name] || name.charAt(0),
+          countText: '共 ' + recitationManager.getBookCount(name) + ' 篇',
+          bg: '#16213e',
+          badgeBg: '#e94560',
+          nameSize: '1rem',
+          resume: false,
+          poemId: '',
+          book: name,
+        })
+      }
+
+      this.books = entries
+    })
+  },
+
+  openStage() {
+    router.push({
+      uri: 'pages/Stage',
+    })
+  },
+
+  openBook(item: BookEntry) {
+    // 「继续阅读」直接回到上次那篇、上次那一屏
+    if (item.resume) {
+      router.push({
+        uri: 'pages/Detail',
+        params: {
+          poemId: item.poemId,
+          tabIndex: this.resumeTab,
+        },
+      })
+      return
+    }
+    router.push({
+      uri: 'pages/Book',
+      params: {
+        book: item.book,
+      },
+    })
+  },
+})
+</script>

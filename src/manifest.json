@@ -1,0 +1,31 @@
+{
+  "package": "com.libiao.WearRecitation",
+  "name": "古诗词检索",
+  "icon": "/assets/images/icon.png",
+  "versionName": "1.1.1",
+  "versionCode": 3,
+  "features": [],
+  "permissions": [
+    { "name": "watch.permission.DEVICE_INFO" }
+  ],
+  "config": {
+    "designWidth": 410
+  },
+  "router": {
+    "entry": "pages/Home",
+    "pages": {
+      "pages/Home": {
+        "component": "index"
+      },
+      "pages/Book": {
+        "component": "index"
+      },
+      "pages/Detail": {
+        "component": "index"
+      },
+      "pages/Stage": {
+        "component": "index"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+﻿﻿<template>
+  <div class="page">
+    <div class="stage-list">
+      <div
+        for="item in items"
+        class="stage-item"
+        style="background-color: {{item.bg}}"
+        on:click="choose(item)"
+      >
+        <div class="stage-info">
+          <text class="stage-name">{{item.name}}</text>
+          <text class="stage-desc">{{item.desc}}</text>
+        </div>
+        <div if="{{item.selected}}" class="check">
+          <text class="check-text">当前</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- 顶部半弧返回：横跨屏顶，被圆形屏幕裁成弧形，整条可点 -->
+    <div class="back-arc" on:click="goBack">
+      <text class="back-text">‹</text>
+      <text class="arc-title">选择学龄段</text>
+    </div>
+  </div>
+</template>
+
+<style>
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #000000;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.stage-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #16213e;
+  border-radius: 22px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-bottom: 12px;
+}
+
+.stage-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-name {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.stage-desc {
+  font-size: 0.75rem;
+  color: #8892b0;
+}
+
+.check {
+  height: 22px;
+  border-radius: 11px;
+  background-color: #e94560;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+
+.check-text {
+  font-size: 0.68rem;
+  color: #ffffff;
+}
+
+/* 返回弧：横跨屏顶的胶囊，左右两端被圆形屏幕裁掉，形成贴合上沿的弧 */
+.back-arc {
+  position: absolute;
+  top: 2px;
+  left: 65px;
+  width: 280px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: #16213e;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-text {
+  font-size: 1.2rem;
+  color: #e94560;
+}
+
+.arc-title {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-left: 6px;
+}
+</style>
+
+<script lang="ts">
+import { defineComponent } from 'glyphix'
+import router from '@system.router'
+import { recitationManager, STAGES, Stage } from '/common/recitationManager'
+
+interface StageEntry {
+  key: Stage
+  name: string
+  desc: string
+  bg: string
+  selected: boolean
+}
+
+export default defineComponent({
+  data: {
+    items: [] as StageEntry[],
+  },
+
+  onInit() {
+    this.refresh()
+  },
+
+  onShow() {
+    this.refresh()
+  },
+
+  refresh() {
+    const current = recitationManager.getStage()
+    this.items = STAGES.map(s => {
+      return {
+        key: s.key,
+        name: s.name,
+        desc: s.desc,
+        bg: s.key === current ? '#1f4068' : '#16213e',
+        selected: s.key === current,
+      }
+    })
+  },
+
+  choose(item: StageEntry) {
+    // 切换后重新加载对应学龄段数据，再返回首页
+    recitationManager.setStage(item.key).then(() => {
+      router.back()
+    })
+  },
+
+  goBack() {
+    router.back()
+  },
+})
+</script>

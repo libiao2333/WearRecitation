@@ -1,0 +1,402 @@
+{
+  "grades": [
+    {
+      "name": "七年级上册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "观沧海", "author": "曹操", "dynasty": "东汉" },
+            { "title": "闻王昌龄左迁龙标遥有此寄", "author": "李白", "dynasty": "唐" },
+            { "title": "次北固山下", "author": "王湾", "dynasty": "唐" },
+            { "title": "天净沙·秋思", "author": "马致远", "dynasty": "元" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "咏雪", "author": "世说新语" },
+            { "title": "陈太丘与友期行", "author": "世说新语" },
+            { "title": "论语十二章", "author": "论语" },
+            { "title": "诫子书", "author": "诸葛亮" },
+            { "title": "狼", "author": "蒲松龄" },
+            { "title": "穿井得一人", "author": "吕氏春秋" },
+            { "title": "杞人忧天", "author": "列子" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "峨眉山月歌", "author": "李白" },
+            { "title": "江南逢李龟年", "author": "杜甫" },
+            { "title": "行军九日思长安故园", "author": "岑参" },
+            { "title": "夜上受降城闻笛", "author": "李益" },
+            { "title": "秋词（其一）", "author": "刘禹锡" },
+            { "title": "夜雨寄北", "author": "李商隐" },
+            { "title": "十一月四日风雨大作（其二）", "author": "陆游" },
+            { "title": "潼关", "author": "谭嗣同" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "七年级下册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "木兰诗", "author": "北朝民歌" },
+            { "title": "登幽州台歌", "author": "陈子昂" },
+            { "title": "望岳", "author": "杜甫" },
+            { "title": "登飞来峰", "author": "王安石" },
+            { "title": "游山西村", "author": "陆游" },
+            { "title": "己亥杂诗（其五）", "author": "龚自珍" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "孙权劝学", "author": "资治通鉴" },
+            { "title": "卖油翁", "author": "欧阳修" },
+            { "title": "陋室铭", "author": "刘禹锡" },
+            { "title": "爱莲说", "author": "周敦颐" },
+            { "title": "河中石兽", "author": "纪昀" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "竹里馆", "author": "王维" },
+            { "title": "春夜洛城闻笛", "author": "李白" },
+            { "title": "逢入京使", "author": "岑参" },
+            { "title": "晚春", "author": "韩愈" },
+            { "title": "泊秦淮", "author": "杜牧" },
+            { "title": "贾生", "author": "李商隐" },
+            { "title": "过松源晨炊漆公店", "author": "杨万里" },
+            { "title": "约客", "author": "赵师秀" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "八年级上册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "野望", "author": "王绩" },
+            { "title": "黄鹤楼", "author": "崔颢" },
+            { "title": "使至塞上", "author": "王维" },
+            { "title": "渡荆门送别", "author": "李白" },
+            { "title": "钱塘湖春行", "author": "白居易" },
+            { "title": "饮酒（其五）", "author": "陶渊明" },
+            { "title": "春望", "author": "杜甫" },
+            { "title": "雁门太守行", "author": "李贺" },
+            { "title": "赤壁", "author": "杜牧" },
+            { "title": "渔家傲", "author": "李清照" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "三峡", "author": "郦道元" },
+            { "title": "答谢中书书", "author": "陶弘景" },
+            { "title": "记承天寺夜游", "author": "苏轼" },
+            { "title": "与朱元思书", "author": "吴均" },
+            { "title": "富贵不能淫", "author": "孟子" },
+            { "title": "生于忧患，死于安乐", "author": "孟子" },
+            { "title": "愚公移山", "author": "列子" },
+            { "title": "周亚夫军细柳", "author": "司马迁" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "庭中有奇树", "author": "古诗十九首" },
+            { "title": "龟虽寿", "author": "曹操" },
+            { "title": "赠从弟（其二）", "author": "刘桢" },
+            { "title": "梁甫行", "author": "曹植" },
+            { "title": "浣溪沙（一曲新词酒一杯）", "author": "晏殊" },
+            { "title": "采桑子（轻舟短棹西湖好）", "author": "欧阳修" },
+            { "title": "相见欢（金陵城上西楼）", "author": "朱敦儒" },
+            { "title": "如梦令（常记溪亭日暮）", "author": "李清照" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "八年级下册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "关雎", "author": "诗经" },
+            { "title": "蒹葭", "author": "诗经" },
+            { "title": "石壕吏", "author": "杜甫" },
+            { "title": "茅屋为秋风所破歌", "author": "杜甫" },
+            { "title": "卖炭翁", "author": "白居易" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "桃花源记", "author": "陶渊明" },
+            { "title": "小石潭记", "author": "柳宗元" },
+            { "title": "核舟记", "author": "魏学洢" },
+            { "title": "北冥有鱼", "author": "庄子" },
+            { "title": "虽有嘉肴", "author": "礼记" },
+            { "title": "大道之行也", "author": "礼记" },
+            { "title": "马说", "author": "韩愈" },
+            { "title": "唐雎不辱使命", "author": "战国策" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "式微", "author": "诗经·邶风" },
+            { "title": "子衿", "author": "诗经·郑风" },
+            { "title": "送杜少府之任蜀州", "author": "王勃" },
+            { "title": "望洞庭湖赠张丞相", "author": "孟浩然" },
+            { "title": "题破山寺后禅院", "author": "常建" },
+            { "title": "送友人", "author": "李白" },
+            { "title": "卜算子·黄州定慧院寓居作", "author": "苏轼" },
+            { "title": "卜算子·咏梅", "author": "陆游" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "九年级上册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "沁园春·雪", "author": "毛泽东" },
+            { "title": "行路难（其一）", "author": "李白" },
+            { "title": "酬乐天扬州初逢席上见赠", "author": "刘禹锡" },
+            { "title": "水调歌头（明月几时有）", "author": "苏轼" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "岳阳楼记", "author": "范仲淹" },
+            { "title": "醉翁亭记", "author": "欧阳修" },
+            { "title": "湖心亭看雪", "author": "张岱" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "月夜忆舍弟", "author": "杜甫" },
+            { "title": "长沙过贾谊宅", "author": "刘长卿" },
+            { "title": "左迁至蓝关示侄孙湘", "author": "韩愈" },
+            { "title": "商山早行", "author": "温庭筠" },
+            { "title": "咸阳城东楼", "author": "许浑" },
+            { "title": "无题（相见时难别亦难）", "author": "李商隐" },
+            { "title": "行香子（树绕村庄）", "author": "秦观" },
+            { "title": "丑奴儿·书博山道中壁", "author": "辛弃疾" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "九年级下册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "渔家傲·秋思", "author": "范仲淹" },
+            { "title": "江城子·密州出猎", "author": "苏轼" },
+            { "title": "破阵子·为陈同甫赋壮词以寄之", "author": "辛弃疾" },
+            { "title": "满江红（小住京华）", "author": "秋瑾" },
+            { "title": "十五从军征", "author": "乐府诗集" },
+            { "title": "白雪歌送武判官归京", "author": "岑参" },
+            { "title": "南乡子·登京口北固亭有怀", "author": "辛弃疾" },
+            { "title": "过零丁洋", "author": "文天祥" },
+            { "title": "山坡羊·潼关怀古", "author": "张养浩" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "鱼我所欲也", "author": "孟子" },
+            { "title": "唐雎不辱使命", "author": "战国策" },
+            { "title": "送东阳马生序", "author": "宋濂" },
+            { "title": "曹刿论战", "author": "左传" },
+            { "title": "邹忌讽齐王纳谏", "author": "战国策" },
+            { "title": "出师表", "author": "诸葛亮" }
+          ]
+        },
+        {
+          "name": "课外古诗词诵读",
+          "items": [
+            { "title": "定风波（莫听穿林打叶声）", "author": "苏轼" },
+            { "title": "临江仙·夜登小阁忆洛中旧游", "author": "陈与义" },
+            { "title": "太常引·建康中秋夜为吕叔潜赋", "author": "辛弃疾" },
+            { "title": "浣溪沙（身向云山那畔行）", "author": "纳兰性德" },
+            { "title": "南安军", "author": "文天祥" },
+            { "title": "别云间", "author": "夏完淳" },
+            { "title": "山坡羊·骊山怀古", "author": "张养浩" },
+            { "title": "朝天子·咏喇叭", "author": "王磐" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高一 必修上册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "沁园春·长沙", "author": "毛泽东" },
+            { "title": "芣苢", "author": "诗经·周南" },
+            { "title": "插秧歌", "author": "杨万里" },
+            { "title": "短歌行", "author": "曹操" },
+            { "title": "归园田居（其一）", "author": "陶渊明" },
+            { "title": "梦游天姥吟留别", "author": "李白" },
+            { "title": "登高", "author": "杜甫" },
+            { "title": "琵琶行并序", "author": "白居易" },
+            { "title": "念奴娇·赤壁怀古", "author": "苏轼" },
+            { "title": "永遇乐·京口北固亭怀古", "author": "辛弃疾" },
+            { "title": "声声慢（寻寻觅觅）", "author": "李清照" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "劝学", "author": "荀子" },
+            { "title": "师说", "author": "韩愈" },
+            { "title": "赤壁赋", "author": "苏轼" },
+            { "title": "登泰山记", "author": "姚鼐" }
+          ]
+        },
+        {
+          "name": "古诗词诵读",
+          "items": [
+            { "title": "静女", "author": "诗经·邶风" },
+            { "title": "涉江采芙蓉", "author": "古诗十九首" },
+            { "title": "虞美人（春花秋月何时了）", "author": "李煜" },
+            { "title": "鹊桥仙（纤云弄巧）", "author": "秦观" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高一 必修下册",
+      "sections": [
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "子路、曾皙、冉有、公西华侍坐", "author": "论语" },
+            { "title": "齐桓晋文之事", "author": "孟子" },
+            { "title": "庖丁解牛", "author": "庄子" },
+            { "title": "烛之武退秦师", "author": "左传" },
+            { "title": "鸿门宴", "author": "司马迁" },
+            { "title": "谏逐客书", "author": "李斯" },
+            { "title": "与妻书", "author": "林觉民" },
+            { "title": "促织", "author": "蒲松龄" },
+            { "title": "谏太宗十思疏", "author": "魏征" },
+            { "title": "答司马谏议书", "author": "王安石" },
+            { "title": "阿房宫赋", "author": "杜牧" },
+            { "title": "六国论", "author": "苏洵" }
+          ]
+        },
+        {
+          "name": "古诗词诵读",
+          "items": [
+            { "title": "登岳阳楼", "author": "杜甫" },
+            { "title": "桂枝香·金陵怀古", "author": "王安石" },
+            { "title": "念奴娇·过洞庭", "author": "张孝祥" },
+            { "title": "游园（皂罗袍）", "author": "汤显祖" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高二 选择性必修上册",
+      "sections": [
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "论语十二章", "author": "论语" },
+            { "title": "大学之道", "author": "礼记" },
+            { "title": "人皆有不忍人之心", "author": "孟子" },
+            { "title": "老子四章", "author": "老子" },
+            { "title": "五石之瓠", "author": "庄子" },
+            { "title": "兼爱", "author": "墨子" }
+          ]
+        },
+        {
+          "name": "古诗词诵读",
+          "items": [
+            { "title": "无衣", "author": "诗经·秦风" },
+            { "title": "春江花月夜", "author": "张若虚" },
+            { "title": "将进酒", "author": "李白" },
+            { "title": "江城子·乙卯正月二十日夜记梦", "author": "苏轼" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高二 选择性必修中册",
+      "sections": [
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "屈原列传", "author": "司马迁" },
+            { "title": "苏武传（节选）", "author": "班固" },
+            { "title": "过秦论（上篇）", "author": "贾谊" },
+            { "title": "五代史伶官传序", "author": "欧阳修" }
+          ]
+        },
+        {
+          "name": "古诗词诵读",
+          "items": [
+            { "title": "燕歌行并序", "author": "高适" },
+            { "title": "李凭箜篌引", "author": "李贺" },
+            { "title": "锦瑟", "author": "李商隐" },
+            { "title": "书愤", "author": "陆游" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高三 选择性必修下册",
+      "sections": [
+        {
+          "name": "课内古诗词",
+          "items": [
+            { "title": "氓", "author": "诗经·卫风" },
+            { "title": "离骚（节选）", "author": "屈原" },
+            { "title": "孔雀东南飞并序", "author": "乐府诗集" },
+            { "title": "蜀道难", "author": "李白" },
+            { "title": "蜀相", "author": "杜甫" },
+            { "title": "望海潮·东南形胜", "author": "柳永" },
+            { "title": "扬州慢·淮左名都", "author": "姜夔" },
+            { "title": "拟行路难（其四）", "author": "鲍照" }
+          ]
+        },
+        {
+          "name": "课内文言文",
+          "items": [
+            { "title": "陈情表", "author": "李密" },
+            { "title": "项脊轩志", "author": "归有光" },
+            { "title": "兰亭集序", "author": "王羲之" },
+            { "title": "归去来兮辞并序", "author": "陶渊明" },
+            { "title": "种树郭橐驼传", "author": "柳宗元" },
+            { "title": "石钟山记", "author": "苏轼" }
+          ]
+        },
+        {
+          "name": "古诗词诵读",
+          "items": [
+            { "title": "客至", "author": "杜甫" },
+            { "title": "登快阁", "author": "黄庭坚" },
+            { "title": "临安春雨初霁", "author": "陆游" }
+          ]
+        }
+      ]
+    }
+  ]
+}
